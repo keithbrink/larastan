@@ -15,6 +15,10 @@ final class BleedingEdgeIntegrationTest extends IntegrationTest
     /** @return iterable<mixed> */
     public static function dataIntegrationTests(): iterable
     {
+        self::getContainer();
+
+        yield 'multipart' => [__DIR__ . '/data/bug-2431.php'];
+
         yield [
             __DIR__ . '/data/bleeding-edge/collections.php',
             [
