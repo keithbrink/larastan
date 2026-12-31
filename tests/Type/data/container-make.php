@@ -14,6 +14,7 @@ function test(
     Container $container,
     ContainerContract $container2,
     string $model,
+    string $binding,
 ): void {
     assertType('Illuminate\Config\Repository', $container->make(Repository::class));
     assertType('Illuminate\Config\Repository', $container->makeWith(Repository::class));
@@ -23,7 +24,10 @@ function test(
     assertType('Illuminate\Config\Repository', $container2->makeWith(Repository::class));
     assertType('Illuminate\Config\Repository', $container2->resolve(Repository::class));
 
-    assertType('mixed', $container->make($foo));
-    assertType('mixed', $container->makeWith($foo));
-    assertType('mixed', $container->resolve($foo));
+    assertType(Model::class, $container->make($model));
+    assertType(Model::class, $container->makeWith($model));
+
+    assertType('mixed', $container->make($binding));
+    assertType('mixed', $container->makeWith($binding));
+    assertType('mixed', $container->resolve($binding));
 }

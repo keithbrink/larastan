@@ -23,7 +23,7 @@ function test(Application $app, ApplicationContract $app2, string $model): void
     assertType('Illuminate\Config\Repository', $app2->resolve(Repository::class));
     assertType('FailsAtRuntime', $app2->resolve(FailsAtRuntime::class));
 
-    assertType('mixed', $app->make($model));
-    assertType('mixed', $app->makeWith($model));
-    assertType('mixed', $app->resolve($model));
+    assertType(Model::class, $app->make($model));
+    assertType(Model::class, $app->makeWith($model));
+    assertType(Model::class, $app->resolve($model));
 }
