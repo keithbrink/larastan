@@ -62,6 +62,10 @@ final class AppMakeHelper
             return TypeCombinator::union(...$types);
         }
 
+        if ($argType->isClassString()->yes()) {
+            return $argType->getClassStringObjectType();
+        }
+
         return new MixedType();
     }
 }

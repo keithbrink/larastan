@@ -233,3 +233,14 @@ class InvokableValue
         return 1;
     }
 }
+
+/**
+ * @param class-string<User> $user
+ * @param class-string $class
+ */
+function resolveClass(string $user, string $class): void
+{
+    assertType(User::class, app($user));
+    assertType(User::class, resolve($user));
+    assertType('object', app($class));
+}
