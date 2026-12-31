@@ -24,3 +24,12 @@ function test(): void
         ],
     ]);
 }
+
+/** @param list<array{name: string, contents: scalar|null, filename?: string}> $parts */
+function sendMultipart(array $parts): void
+{
+    Http::asMultipart()->post('localhost', $parts);
+    Http::asMultipart()->put('localhost', $parts);
+    Http::asMultipart()->patch('localhost', $parts);
+    Http::asMultipart()->delete('localhost', $parts);
+}
